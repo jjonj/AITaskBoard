@@ -1848,11 +1848,17 @@ fn markdown_parts(text: &str, path: &str) -> Result<(String, String), CliError> 
 
 fn load_checked(store: &FsTaskStore, root: &Path) -> Result<BoardSnapshot, CliError> {
     let snapshot = store.load(root).map_err(map_store_error)?;
-    if !snapshot.warnings.is_empty() {
+    // Review age/media warnings are advisory, not structural task errors.
+    // Keep them in the snapshot for display without disabling CLI operations.
+    let errors: Vec<_> = snapshot.warnings.iter().filter(|warning|
+        !warning.starts_with("Open reviews older than 30 days: ")
+        && !warning.starts_with("Review media above 1 GB soft cap (")
+    ).collect();
+    if !errors.is_empty() {
         return Err(CliError::new(
             "invalid_board_task_data",
             "board contains invalid or duplicate task data; refusing to operate until it is resolved",
-        ).details(json!({ "warnings": snapshot.warnings })));
+        ).details(json!({ "warnings": errors })));
     }
     Ok(snapshot)
 }
