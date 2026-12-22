@@ -8,18 +8,18 @@
   width: min(440px, calc(100vw - 32px));
   display: flex;
   flex-direction: column;
-  border: 1px solid #3c4654;
+  border: 1px solid var(--o-border-strong);
   border-radius: 12px;
-  background: #18202a;
-  color: #e5e9ef;
-  box-shadow: 0 20px 55px rgba(0,0,0,.46);
+  background: var(--o-surface);
+  color: var(--o-text);
+  box-shadow: 0 20px 55px color-mix(in srgb, var(--o-bg) 46%, transparent);
   overflow: hidden;
 }
 .omni-queue-heading {
   display: flex;
   align-items: center;
   gap: 9px;
-  border-bottom: 1px solid #303b48;
+  border-bottom: 1px solid var(--o-border-strong);
   padding: 15px;
 }
 .omni-queue-heading > div {
@@ -29,30 +29,30 @@
   margin-right: auto;
 }
 .omni-queue-heading strong { font-size: 17px; }
-.omni-queue-heading span { font-size: 11px; color: #9ba8b7; }
+.omni-queue-heading span { font-size: 11px; color: var(--o-muted); }
 .omni-queue-close {
   width: 32px;
   height: 32px;
   border: 0;
   border-radius: 7px;
-  background: #2d3640;
+  background: var(--o-surface3);
   cursor: pointer;
   font-size: 20px;
 }
-.omni-queue-close:hover { background: #3d4752; }
+.omni-queue-close:hover { background: var(--o-border-strong); }
 .omni-queue-warning {
   margin: 10px 13px 0;
   padding: 8px 10px;
-  border: 1px solid #7c6746;
+  border: 1px solid var(--o-accent-text);
   border-radius: 6px;
-  background: #30291f;
+  background: color-mix(in srgb, var(--o-accent-text) 24%, var(--o-surface));
   font-size: 12px;
-  color: #e3cf9c;
+  color: var(--o-warn);
 }
 .omni-queue-empty {
   margin: 22px 14px;
   font-size: 13px;
-  color: #aeb7c2;
+  color: var(--o-muted);
 }
 .omni-queue-items {
   display: flex;
@@ -62,40 +62,40 @@
   padding: 12px;
 }
 .omni-queue-item {
-  border: 1px solid #35404e;
+  border: 1px solid var(--o-border-strong);
   border-radius: 8px;
-  background: #202b36;
+  background: var(--o-surface2);
   padding: 11px 12px;
 }
 .omni-queue-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.omni-queue-line strong { color: #d5e0ef; font-size: 12px; }
-.omni-queue-line span { font-size: 10px; color: #a7b6c8; text-transform: uppercase; }
+.omni-queue-line strong { color: var(--o-text); font-size: 12px; }
+.omni-queue-line span { font-size: 10px; color: var(--o-muted); text-transform: uppercase; }
 .omni-queue-item p { padding-top: 6px; font-size: 13px; line-height: 1.35; }
-.omni-queue-item small { display: block; padding-top: 7px; color: #9baabe; font-size: 11px; }
+.omni-queue-item small { display: block; padding-top: 7px; color: var(--o-muted); font-size: 11px; }
 .omni-queue-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; }
 .omni-queue-actions button {
-  border: 1px solid #435267;
+  border: 1px solid var(--o-faint);
   padding: 5px 9px;
   border-radius: 6px;
-  background: #2b3a49;
+  background: var(--o-surface3);
   font-size: 11px;
   cursor: pointer;
 }
 .omni-queue-actions button:disabled { opacity: .45; cursor: not-allowed; }
-.omni-queue-actions button:not(:disabled):hover { background: #36495d; }
-.omni-queue-actions span { color: #8797aa; font-size: 10px; }
+.omni-queue-actions button:not(:disabled):hover { background: var(--o-border-strong); }
+.omni-queue-actions span { color: var(--o-muted); font-size: 10px; }
 
 .omni-queue-priority-label {
   display: inline-flex;
   gap: 5px;
   align-items: center;
-  color: #abb8c5;
+  color: var(--o-muted);
   font-size: 11px;
 }
 .omni-queue-priority-label select {
-  color: #e5ebf1;
-  background: #283644;
-  border: 1px solid #44556a;
+  color: var(--o-text);
+  background: var(--o-surface3);
+  border: 1px solid var(--o-faint);
   border-radius: 5px;
   padding: 4px;
   font-size: 11px;
@@ -108,15 +108,15 @@
   flex-direction: column;
   gap: 3px;
   margin: 10px 13px 2px;
-  border: 1px solid #35485c;
-  background: #22313d;
+  border: 1px solid var(--o-border-strong);
+  background: var(--o-surface3);
   border-radius: 7px;
   padding: 9px 11px;
   font-size: 11px;
-  color: #aebfd1;
+  color: var(--o-text);
 }
 .omni-queue-capacity strong {
-  color: #e0ceab;
+  color: var(--o-accent-text);
   font-size: 11px;
   font-weight: 600;
 }

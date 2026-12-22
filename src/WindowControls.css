@@ -17,7 +17,7 @@
   z-index: 5;
   display: flex;
   align-items: stretch;
-  background: #0c1118;
+  background: var(--o-bg);
 }
 .project-window-controls button {
   display: grid;
@@ -28,12 +28,12 @@
   border: 0;
   border-radius: 0;
   background: transparent;
-  color: #b6c1cd;
+  color: var(--o-text);
   cursor: pointer;
 }
-.project-window-controls button:hover { background: #273749; color: #fff; }
-.project-window-controls button:focus-visible { outline: 2px solid #95c4f0; outline-offset: -3px; }
-.project-window-controls .project-window-close:hover { background: #c42b34; color: #fff; }
+.project-window-controls button:hover { background: var(--o-surface3); color: #fff; }
+.project-window-controls button:focus-visible { outline: 2px solid var(--o-accent-text); outline-offset: -3px; }
+.project-window-controls .project-window-close:hover { background: var(--o-bad); color: #fff; }
 .project-window-controls svg {
   width: 15px;
   height: 15px;

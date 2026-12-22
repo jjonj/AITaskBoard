@@ -8,7 +8,7 @@ import type { Task } from "./types";
 import { InboxResponseFooter, reviewOutcomes } from "./InboxResponseFooter";
 import { InboxRichText, openFileInFomni } from "./InboxRichText";
 import { highlightInFomni } from "./api";
-import { InboxQueueSidebar } from "./InboxQueueSidebar";
+import { InboxQueueSidebar, COLUMN_TONE, columnLabel } from "./InboxQueueSidebar";
 import { DashboardEvidenceItem } from "./DashboardEvidenceItem";
 import { useLinkCopyMenu } from "./LinkCopyMenu";
 
@@ -518,9 +518,9 @@ export function VisualReviewInspector(props: Props) {
         <div className="review-instrument-title">
           <strong title={review.task.title}>{review.task.title}</strong>
         </div>
-        <span className={`review-instrument-state inbox-task-column-chip column-${review.task.column}`}
+        <span className="review-instrument-state o-badge" data-tone={COLUMN_TONE[review.task.column]}
           title={`TaskBoard workflow column: ${review.task.column}. This is not a review decision.`}>
-          {review.task.column.replace(/-/g, " ")}
+          {columnLabel(review.task.column)}
         </span>
         <div className="review-instrument-actions" role="group" aria-label="Review controls">
           <button type="button" className={"review-instrument-action" + (focus ? " active" : "")}
@@ -597,23 +597,23 @@ export function VisualReviewInspector(props: Props) {
               <span className="review-visual-counter">{activeIndex + 1} / {playable.length}</span>
               <strong title={active?.label}>{active?.label || "Review media"}</strong>
               <span className="review-visual-toolbar-spacer" />
-              <button type="button" className="button secondary" disabled={activeIndex === 0}
+              <button type="button" className="button secondary o-btn" disabled={activeIndex === 0}
                 title="Previous item (←)" onClick={() => onFocusArtifact(activeIndex - 1)}>←</button>
-              <button type="button" className="button secondary"
+              <button type="button" className="button secondary o-btn"
                 disabled={activeIndex >= playable.length - 1}
                 title="Next item (→)" onClick={() => onFocusArtifact(activeIndex + 1)}>→</button>
-              <button type="button" className={"button " + (compareMode === "single" ? "primary" : "secondary")}
+              <button type="button" className={"button o-btn " + (compareMode === "single" ? "primary o-btn-primary" : "secondary")}
                 onClick={() => setCompare("single")} aria-pressed={compareMode === "single"}>Single</button>
-              <button type="button" className={"button " + (compareMode === "side" ? "primary" : "secondary")}
+              <button type="button" className={"button o-btn " + (compareMode === "side" ? "primary o-btn-primary" : "secondary")}
                 disabled={!canCompare} title={canCompare ? "Side-by-side image comparison" : "Comparison requires two images"}
                 onClick={() => setCompare("side")} aria-pressed={compareMode === "side"}>Compare</button>
-              <button type="button" className={"button " + (compareMode === "overlay" ? "primary" : "secondary")}
+              <button type="button" className={"button o-btn " + (compareMode === "overlay" ? "primary o-btn-primary" : "secondary")}
                 disabled={!canCompare} title={canCompare ? "Image overlay with opacity slider" : "Comparison requires two images"}
                 onClick={() => setCompare("overlay")} aria-pressed={compareMode === "overlay"}>Overlay</button>
             </>}
           </div>
-          {error && <div className="error-banner" role="alert">{error}</div>}
-          {openError && <div className="error-banner" role="alert">{openError}</div>}
+          {error && <div className="o-note o-note-bar" data-tone="bad" role="alert">{error}</div>}
+          {openError && <div className="o-note o-note-bar" data-tone="bad" role="alert">{openError}</div>}
           {round.criteria.length > 0 && (
             <details className="review-visual-criteria">
               <summary>Quality bar · {round.criteria.length} criteria</summary>
@@ -624,10 +624,10 @@ export function VisualReviewInspector(props: Props) {
             {dashboardMode ? <DashboardEvidenceItem address={active!.path} selectedIndex={gallerySelectedIndex}
               onSelectedIndexChange={setGallerySelectedIndex} onGalleryCountChange={setGalleryCount} /> : active && <>
               <div className="review-visual-viewer-actions">
-                <button type="button" className={"button " + (pinning ? "primary" : "secondary")}
+                <button type="button" className={"button o-btn " + (pinning ? "primary o-btn-primary" : "secondary")}
                   aria-pressed={pinning} disabled={resolved}
                   onClick={onTogglePin} title="Place a pin on an image or video (P)">⌖ Pin <kbd>P</kbd></button>
-                <button type="button" className="button secondary"
+                <button type="button" className="button secondary o-btn"
                   disabled={active.kind !== "image" || compareMode !== "single"}
                   onClick={() => setZoom((current) => current === 1 ? 1.25 : current === 1.25 ? 1.5 : 1)}
                   title="Fit / 125% / 150%">{zoom === 1 ? "⌕ Fit" : Math.round(zoom * 100) + "%"}</button>
@@ -639,20 +639,20 @@ export function VisualReviewInspector(props: Props) {
                   <option value={728}>728px</option>
                   <option value={390}>390px</option>
                 </select>}
-                {isWeb(active) && fomniFile(active) && <button type="button" className="button secondary"
+                {isWeb(active) && fomniFile(active) && <button type="button" className="button secondary o-btn"
                   title={active.kind === "url" ? "Reveal the website poster in Fomni" : "Reveal the HTML file in Fomni"}
                   onClick={() => {
                     const file = fomniFile(active);
                     if (file) void highlightInFomni(file).catch(reason =>
                       setOpenError("Unable to reveal media in Fomni: " + String(reason)));
                   }}>▤ Fomni folder</button>}
-                {active.kind === "video" && <button type="button" className="button secondary"
+                {active.kind === "video" && <button type="button" className="button secondary o-btn"
                   onClick={openImageFullscreen} title="Open a full-window video player; Esc to return">
                   ⛶ Full-window video</button>}
-                {active.kind === "video" && remoteReviewUrl && <button type="button" className="button secondary"
+                {active.kind === "video" && remoteReviewUrl && <button type="button" className="button secondary o-btn"
                   title="Open authenticated OmniHub phone review gallery"
                   onClick={() => void openUrl(remoteReviewUrl)}>Phone link ↗</button>}
-                <button type="button" className="button secondary"
+                <button type="button" className="button secondary o-btn"
                   onClick={() => void openOriginal(active)}
                   onContextMenu={(event) => showArtifactMenu(event, active)}
                   title="Open original · right-click to reveal file in Fomni">
@@ -691,7 +691,7 @@ export function VisualReviewInspector(props: Props) {
                   `(${Math.min(ranking.length, round.top_k)}/${round.top_k} required). ` +
                   "You can rank additional options, but don't have to. Click a ranked thumbnail to remove it."}
               {round.mode === "rank" && ranking.length > 0 &&
-                <button type="button" className="button secondary" disabled={saving}
+                <button type="button" className="button secondary o-btn" disabled={saving}
                   onClick={onClearRanking}>
                   Clear ranking
                 </button>}
@@ -724,7 +724,7 @@ export function VisualReviewInspector(props: Props) {
           </div>}
           {!focus && awaitingNextRound && <div className="review-reconsider">
             <span>This round was {round.result?.verdict}. The decision is saved, but you can open a new round to change it without erasing history. Missing or moved previews do not prevent your decision.</span>
-            <button type="button" className="button secondary" disabled={saving}
+            <button type="button" className="button secondary o-btn" disabled={saving}
               onClick={() => void onReconsider()}>Change decision</button>
           </div>}
           {!focus && playable.some((artifact) => artifact.pruned) && !awaitingNextRound &&
@@ -765,7 +765,7 @@ export function VisualReviewInspector(props: Props) {
 
         {!focus && feedbackExpanded && <aside className="review-visual-feedback" aria-label="Review feedback">
           <header><strong>YOUR RESPONSE</strong>
-            <button type="button" className="button secondary" onClick={() => setFeedbackExpanded(false)}
+            <button type="button" className="button secondary o-btn" onClick={() => setFeedbackExpanded(false)}
               aria-label="Hide feedback">×</button></header>
           <div className="review-visual-feedback-content">
             <InboxRichText task={review.task} text={round.judge} className="review-visual-judge" onError={setOpenError} />
@@ -786,7 +786,7 @@ export function VisualReviewInspector(props: Props) {
               <summary>Saved task notes</summary>
               <InboxRichText task={review.task} text={review.task.user_notes} onError={setOpenError} />
             </details>}
-            <button type="button" className="button secondary inbox-attach-button"
+            <button type="button" className="button secondary o-btn inbox-attach-button"
               disabled={resolved} onClick={onBrowseFiles}>+ Images / local files…</button>
             {imagePreviews}
             <h3>Annotations · {pins.length}</h3>
@@ -812,10 +812,10 @@ export function VisualReviewInspector(props: Props) {
             </details>}
             <details className="review-visual-references">
               <summary>References · {round.references.length + (round.previous ? 1 : 0)}</summary>
-              {round.previous && <button className="inbox-resource-link" type="button"
+              {round.previous && <button className="o-link" type="button"
                 onClick={() => void openOriginal(round.previous)}
                 onContextMenu={(event) => showArtifactMenu(event, round.previous!)}>Previous: {round.previous.label} ↗</button>}
-              {round.references.map((reference) => <button className="inbox-resource-link" type="button"
+              {round.references.map((reference) => <button className="o-link" type="button"
                 key={reference.id} onClick={() => void openOriginal(reference)}
                 onContextMenu={(event) => showArtifactMenu(event, reference)}>{reference.label} ↗</button>)}
               {!round.previous && round.references.length === 0 && <p>No references supplied.</p>}
@@ -835,7 +835,7 @@ export function VisualReviewInspector(props: Props) {
           <header className="review-image-fullscreen-header">
             <strong title={active.label}>{active.label || active.id}</strong>
             <span>{activeIndex + 1} / {playable.length} · Esc to close</span>
-            <button ref={fullscreenCloseRef} type="button" className="button primary"
+            <button ref={fullscreenCloseRef} type="button" className="button primary o-btn o-btn-primary"
               onClick={closeImageFullscreen}>× Exit fullscreen</button>
           </header>
           <div className="review-image-fullscreen-media"

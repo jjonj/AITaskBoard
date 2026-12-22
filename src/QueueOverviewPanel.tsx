@@ -133,7 +133,7 @@ export function QueueOverviewPanel({ boardPath, capacity, onClose, onOpenTask, o
           <span>{snapshot ? snapshot.hasMore ? `${snapshot.limit}+ active`
             : `${snapshot.activeCount ?? "?"} active` : "Status unavailable"}</span>
         </div>
-        <button type="button" className="button secondary" onClick={() => void refresh()}>Refresh</button>
+        <button type="button" className="button secondary o-btn" onClick={() => void refresh()}>Refresh</button>
         <button type="button" className="omni-queue-close" onClick={onClose} aria-label="Close queue overview">×</button>
       </div>
       <div className="omni-queue-capacity" role="status">

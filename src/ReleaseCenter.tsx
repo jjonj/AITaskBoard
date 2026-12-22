@@ -37,14 +37,14 @@ export function ReleaseCenter({ boardPath, enabled, onClose }: { boardPath: stri
       <section className="release-panel" role="dialog" aria-modal="true" aria-label="Releases">
         <header className="release-header">
           <div><strong>Releases</strong><p>Rolling source integration and deployment evidence. Task completion never triggers a deployment or app restart.</p></div>
-          <button className="button secondary" onClick={onClose}>Close</button>
+          <button className="button secondary o-btn" onClick={onClose}>Close</button>
         </header>
         {error && <p className="release-error" role="alert">{error}</p>}
         <div className="release-toolbar">
-          <button className="button secondary" disabled={working} onClick={() => void act(async () => { await enableReleases(!collectionEnabled, boardPath); setCollectionEnabled(!collectionEnabled); })}>{collectionEnabled ? "Disable collection" : "Enable collection"}</button>
-          <button className="button secondary" disabled={working || !collectionEnabled} title="Explicit operator control: start a new collecting release without stopping active agents" onClick={() => void act(() => newRelease(boardPath))}>New release</button>
-          <button className="button secondary" disabled={working} onClick={() => void act(reload)}>Refresh from Markdown</button>
-          <button className="button secondary" disabled={working || !collectionEnabled} title="Explicit opt-in; include historical Done tasks" onClick={() => {
+          <button className="button secondary o-btn" disabled={working} onClick={() => void act(async () => { await enableReleases(!collectionEnabled, boardPath); setCollectionEnabled(!collectionEnabled); })}>{collectionEnabled ? "Disable collection" : "Enable collection"}</button>
+          <button className="button secondary o-btn" disabled={working || !collectionEnabled} title="Explicit operator control: start a new collecting release without stopping active agents" onClick={() => void act(() => newRelease(boardPath))}>New release</button>
+          <button className="button secondary o-btn" disabled={working} onClick={() => void act(reload)}>Refresh from Markdown</button>
+          <button className="button secondary o-btn" disabled={working || !collectionEnabled} title="Explicit opt-in; include historical Done tasks" onClick={() => {
             if (window.confirm("Enroll eligible historic Done tasks that were completed before Releases were enabled? This does not reopen or deploy anything.")) {
               void act(() => reconcileReleases(true, boardPath));
             }

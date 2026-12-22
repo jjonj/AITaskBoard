@@ -7,7 +7,7 @@
 .project-tab-wrapper .project-tab:not(:disabled) { cursor: grab; }
 .project-tab-wrapper.project-tab-being-dragged {
   opacity: .62;
-  background: #263e56;
+  background: var(--o-border-strong);
 }
 .project-tab-wrapper.project-tab-being-dragged .project-tab { cursor: grabbing; }
 .project-tab-wrapper.project-tab-insert-before::before,
@@ -19,8 +19,8 @@
   bottom: 3px;
   width: 4px;
   border-radius: 4px;
-  background: #87c8ff;
-  box-shadow: 0 0 0 1px #0c1118, 0 0 10px #4da5ed;
+  background: var(--o-accent-text);
+  box-shadow: 0 0 0 1px var(--o-bg), 0 0 10px var(--o-accent-text);
   pointer-events: none;
 }
 .project-tab-wrapper.project-tab-insert-before::before { left: -4px; }
@@ -29,7 +29,7 @@
 /* Global TaskBoard settings: reversible project archive management. */
 .global-settings-dialog { width: min(670px, 95vw); }
 .global-settings-dialog h3 {
-  color: #dce7f5;
+  color: var(--o-text);
   font-size: 13px;
   font-weight: 700;
   margin: 21px 0 8px;
@@ -47,16 +47,16 @@
   gap: 12px;
   justify-content: space-between;
   padding: 9px 11px;
-  border: 1px solid #3a5066;
+  border: 1px solid var(--o-border-strong);
   border-radius: 8px;
-  background: #172433;
+  background: var(--o-surface2);
 }
 .global-board-description {
   display: flex;
   flex-direction: column;
   gap: 4px;
   min-width: 0;
-  color: #e1e9f2;
+  color: var(--o-text);
   font-size: 13px;
 }
 .global-board-description small {
@@ -64,7 +64,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   max-width: 420px;
-  color: #8ca3b9;
+  color: var(--o-muted);
   font-size: 10px;
 }
 .global-board-actions { display: flex; gap: 6px; flex: none; }
@@ -72,6 +72,6 @@
 .global-settings-dialog .global-boards-empty {
   margin: 0;
   padding: 12px;
-  color: #93a8bd;
+  color: var(--o-muted);
 }
 .global-settings-dialog .project-dialog-actions { margin-top: 20px; }

@@ -8,17 +8,17 @@
   gap: 14px;
   align-items: center;
   padding: 18px 18px 15px;
-  border: 1px solid #dfa956;
+  border: 1px solid var(--o-accent-text);
   border-radius: 12px;
-  background: #242018;
-  color: #f7ebd5;
-  box-shadow: 0 15px 48px #000a, 0 0 0 3px #dfa95619;
+  background: color-mix(in srgb, var(--o-warn) 23%, var(--o-surface));
+  color: var(--o-text);
+  box-shadow: 0 15px 48px color-mix(in srgb, var(--o-bg) 67%, transparent), 0 0 0 3px color-mix(in srgb, var(--o-accent-text) 10%, transparent);
   font: 13px/1.45 system-ui, sans-serif;
   overflow: hidden;
 }
 .restart-warning-icon {
   font-size: 27px;
-  color: #e7ad55;
+  color: var(--o-accent-text);
 }
 .restart-warning-copy {
   flex: 1;
@@ -26,37 +26,37 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
-  color: #c9c0b1;
+  color: var(--o-muted);
 }
 .restart-warning-copy strong {
   font-size: 15px;
   font-weight: 650;
-  color: #fff1db;
+  color: var(--o-text);
 }
 .restart-warning-seconds {
   font-variant-numeric: tabular-nums;
-  color: #ffc973;
+  color: var(--o-accent-text);
 }
 .restart-warning button {
   flex: none;
-  border: 1px solid #b68747;
+  border: 1px solid var(--o-accent-text);
   border-radius: 7px;
-  background: #56402a;
-  color: #fff0db;
+  background: color-mix(in srgb, var(--o-accent-text) 28%, var(--o-surface));
+  color: var(--o-text);
   font-weight: 600;
   padding: 8px 13px;
   cursor: pointer;
 }
-.restart-warning button:hover:not(:disabled) { background: #755333; }
+.restart-warning button:hover:not(:disabled) { background: var(--o-accent-text); }
 .restart-warning button:disabled { opacity: 0.6; cursor: default; }
-.restart-warning-error { color: #ff9b85; }
+.restart-warning-error { color: var(--o-bad); }
 .restart-warning-progress {
   position: absolute;
   height: 3px;
   top: 0;
   left: 0;
   right: 0;
-  background: #ffca78;
+  background: var(--o-accent-text);
   transform-origin: left;
   transition: transform 0.3s linear;
 }

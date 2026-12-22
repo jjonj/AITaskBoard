@@ -101,7 +101,7 @@ export function TaskAgentPanel({ path, task }: { path: string; task: Task }) {
   const paused = field("paused") === "true";
 
   return <div className="task-agent-menu" ref={container}>
-    <button type="button" className="button secondary task-agent-trigger"
+    <button type="button" className="button secondary o-btn task-agent-trigger"
       aria-expanded={open} aria-haspopup="dialog" title="Controls for this task's linked T3 session"
       onClick={() => {
         if (!open) { setState(null); setError(""); setNotice(""); }

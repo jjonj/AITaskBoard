@@ -15,15 +15,15 @@ export function StaleBlockerPanel({ items, onClose, onOpenTask, onAcknowledge, b
       aria-label="Stale technical blocker review" onMouseDown={event => event.stopPropagation()}>
       <header><div><h2>Technical blocker rechecks</h2>
         <p>Low priority, after seven idle days. Dependency waits are excluded. No agents are started.</p>
-      </div><button type="button" className="button secondary" onClick={onClose}>Close</button></header>
+      </div><button type="button" className="button secondary o-btn" onClick={onClose}>Close</button></header>
       {!items.length ? <p className="stale-blocker-empty">No eligible stale technical blockers.</p> :
         <div className="stale-blocker-list">{items.map(item => <section key={item.id}>
           <div className="stale-blocker-heading"><strong>{item.id}</strong> {item.title}</div>
           <div className="stale-blocker-subtitle">Last task activity: {item.ageDays} days ago</div>
           <p>{item.reason}</p>
           <div className="stale-blocker-actions">
-            <button type="button" className="button secondary" onClick={() => onOpenTask(item.id)}>Inspect task</button>
-            <button type="button" className="button secondary" disabled={busy}
+            <button type="button" className="button secondary o-btn" onClick={() => onOpenTask(item.id)}>Inspect task</button>
+            <button type="button" className="button secondary o-btn" disabled={busy}
               title="Hide this reminder until the actual blocker, instructions or prerequisites change"
               onClick={() => onAcknowledge(item)}>Reviewed · hide until changed</button>
           </div>

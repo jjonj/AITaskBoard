@@ -2,6 +2,7 @@ import React,{useState,useEffect,useRef} from 'react';
 import {createRoot} from 'react-dom/client';
 import {call,action,op,fmt,matches} from './client';
 import Editor from './Editor';
+import '../src/styles/omni.css';
 import './style.css';
 function App(){
  const [projects,setProjects]=useState([]),[board,setBoard]=useState(localStorage.getItem('tb-web-board')||''),[snapshot,setSnapshot]=useState(null),[view,setView]=useState('board'),[q,setQ]=useState(''),[filter,setFilter]=useState(''),[hidden,setHidden]=useState(false),[archived,setArchived]=useState(false),[layout,setLayout]=useState(localStorage.getItem('tb-web-layout')||(innerWidth<700?'list':'kanban')),[inbox,setInbox]=useState(null),[editor,setEditor]=useState(null),[error,setError]=useState(''),[notice,setNotice]=useState(''),[loading,setLoading]=useState(false),[busy,setBusy]=useState(false),[last,setLast]=useState(''),[drop,setDrop]=useState('');

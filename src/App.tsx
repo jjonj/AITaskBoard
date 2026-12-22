@@ -3820,7 +3820,7 @@ Details: ${queueRecoveryWarning}`;
           </div>
           {!reviewOpen && <div className="task-filter-control" ref={filterControlRef}>
             <button type="button"
-              className={`button secondary task-filter-trigger${activeFilterCount ? " has-filters" : ""}`}
+              className={`button secondary o-btn task-filter-trigger${activeFilterCount ? " has-filters" : ""}`}
               onClick={() => setFilterPanelOpen(open => !open)}
               aria-expanded={filterPanelOpen}
               aria-haspopup="dialog"
@@ -3843,14 +3843,14 @@ Details: ${queueRecoveryWarning}`;
             />}
           </div>}
           {!reviewOpen && <button type="button"
-            className={`toolbar-toggle${todaysWork ? " on" : ""}`}
+            className={`toolbar-toggle o-btn${todaysWork ? " on" : ""}`}
             aria-pressed={todaysWork}
             onClick={() => setTodaysWork(value => !value)}
             title="Show tasks touched today and the 10 highest-priority pending pickups (T3 Keep Busy order). Temporarily reveals hidden columns and waiting work.">
             Today’s work
           </button>}
           {!reviewOpen && <button type="button"
-            className={`toolbar-toggle${hideWaitingTasks ? " on" : ""}`}
+            className={`toolbar-toggle o-btn${hideWaitingTasks ? " on" : ""}`}
             aria-pressed={hideWaitingTasks}
             onClick={() => setHideWaitingTasks((value) => !value)}
             title="Hide dependency-waiting tasks, except those recently changed (blue highlight for 10 minutes). Does not change task status.">
@@ -3878,7 +3878,7 @@ Details: ${queueRecoveryWarning}`;
             </button>
           </div>
           <div className="toolbar-more" ref={moreMenuRef}>
-            <button type="button" className={`icon-tool${moreMenuOpen ? " open" : ""}`}
+            <button type="button" className={`icon-tool o-btn${moreMenuOpen ? " open" : ""}`}
               aria-haspopup="menu" aria-expanded={moreMenuOpen} title="More TaskBoard actions"
               onClick={() => setMoreMenuOpen((open) => !open)}>
               <ToolbarIcon name="more" />
@@ -3924,15 +3924,15 @@ Details: ${queueRecoveryWarning}`;
               <div className="menu-footer" title={boardPath}><ToolbarIcon name="folder" size={13} /><span>{boardPath}</span></div>
             </div>}
           </div>
-          <button className="button primary new-task-button" onClick={() => openCreate()} disabled={busy}
+          <button className="button primary o-btn o-btn-primary new-task-button" onClick={() => openCreate()} disabled={busy}
             title="Create a task (Ctrl+T or Ctrl+Space in TaskBoard · Ctrl+Alt+T globally)">
             <ToolbarIcon name="plus" size={14} /> Task
           </button>
         </div>
       </header>
 
-      {error && <div className="error-banner">{error}</div>}
-      {startingTaskIds.length > 0 && <div className="warning-banner" role="status">
+      {error && <div className="o-note o-note-bar" data-tone="bad" role="alert">{error}</div>}
+      {startingTaskIds.length > 0 && <div className="o-note o-note-bar" data-tone="warn" role="status">
         Starting {startingTaskIds.join(", ")} in T3 in the background. TaskBoard remains usable.
       </div>}
       {autoSavedDraft && <div className="draft-saved-toast" role="status">
@@ -3960,16 +3960,16 @@ Details: ${queueRecoveryWarning}`;
         <button type="button" className="draft-saved-toast-dismiss" aria-label="Dismiss draft notification"
           onClick={() => setAutoSavedDraft(null)}>×</button>
       </div>}
-      {queueRecoveryWarning && <div className="queue-attention-banner" role="alert">
+      {queueRecoveryWarning && <div className="o-note o-note-bar" data-tone="accent" role="alert">
         <span><strong>Queue needs attention</strong> <span title={queueRecoveryWarning}>{queueRecoveryWarning}</span></span>
-        <button type="button" className="button secondary" disabled={queueRecoveryAgentBusy}
+        <button type="button" className="button secondary o-btn" disabled={queueRecoveryAgentBusy}
           onClick={() => void spawnQueueRecoveryAgent()}
           title="Open a task-bound worker to investigate this genuine Queue integrity issue">
           {queueRecoveryAgentBusy ? "Opening agent…" : "Spawn agent"}
         </button>
       </div>}
       {!!snapshot.warnings.length && (
-        <div className="warning-banner">{snapshot.warnings.join(" • ")}</div>
+        <div className="o-note o-note-bar" data-tone="warn">{snapshot.warnings.join(" • ")}</div>
       )}
       {!reviewOpen && !editor && humanStops.stops.length > 0 && (
         <div className="human-dependency-strip" role="status" aria-label="Tasks held by human prerequisites">
@@ -4794,13 +4794,13 @@ Details: ${queueRecoveryWarning}`;
                 </div>
               )) : <span className="task-dump-empty">Paste or type tasks above to preview them here.</span>}
             </div>
-            {error && <div className="error-banner">{error}</div>}
+            {error && <div className="o-note o-note-bar" data-tone="bad" role="alert">{error}</div>}
             <div className="task-dump-footer">
               <span>{taskDumpRows.length} task{taskDumpRows.length === 1 ? "" : "s"} · {taskDumpRows.filter((row) => taskDumpPriorities[row.line]).length} priority</span>
               <div className="spacer" />
-              <button type="button" className="button secondary" disabled={busy}
+              <button type="button" className="button secondary o-btn" disabled={busy}
                 onClick={() => setTaskDumpOpen(false)}>Cancel</button>
-              <button type="button" className="button primary"
+              <button type="button" className="button primary o-btn o-btn-primary"
                 disabled={busy || !taskDumpRows.length || !columns.some((column) => column.id === taskDumpColumn) ||
                   (taskDumpEpic === "__new__" && !taskDumpNewEpicTitle.trim())}
                 onClick={() => void generateTaskDump()}>{busy ? "Generating…" : "Generate"}</button>
@@ -4891,7 +4891,7 @@ Details: ${queueRecoveryWarning}`;
               </div>}
               {editor.mode === "edit" && !!editor.original && hasTaskSession(editor.original) && (
                 <>
-                  <button type="button" className="button secondary" disabled={busy}
+                  <button type="button" className="button secondary o-btn" disabled={busy}
                     title="Open the linked T3 session"
                     onClick={() => openForTask(editor.original!)}>
                     Open Session
@@ -4966,9 +4966,9 @@ Details: ${queueRecoveryWarning}`;
                 </label>
                 <MarkdownPreviewToggle text={editor.draft.acceptance_criteria.join("\n\n")} />
                 <div className="queue-compact-actions">
-                  <button className="button secondary" type="button"
+                  <button className="button secondary o-btn" type="button"
                     onClick={() => setQueueExpanded(true)}>Full task editor ↗</button>
-                  <button className="button secondary" type="button"
+                  <button className="button secondary o-btn" type="button"
                     onClick={() => { closeEditor(); setReviewOpen(true); }}>Visual reviews ↗</button>
                 </div>
               </div>
@@ -5031,7 +5031,7 @@ Details: ${queueRecoveryWarning}`;
                       }}
                     />
                     <button
-                      className="button primary"
+                      className="button primary o-btn o-btn-primary"
                       disabled={busy || !questionAnswerText.trim()}
                       onClick={() => void answerQuestion(questionAnswerText)}
                     >
@@ -5349,7 +5349,7 @@ Details: ${queueRecoveryWarning}`;
                     : current);
                 }} />
             </label>}
-            <button type="button" className="button secondary editor-local-file-picker" disabled={busy}
+            <button type="button" className="button secondary o-btn editor-local-file-picker" disabled={busy}
               onClick={() => void browseEditorFiles()} title="Attach image previews; add other local paths to Note to AI without uploading">
               + Images / local files…</button>
             <TaskImageGallery
@@ -5411,7 +5411,7 @@ Details: ${queueRecoveryWarning}`;
                   <span>{editor.original.blocked_reason?.trim()
                     || "No blocked reason recorded (blocked before reasons were required)."}</span>
                 </div>
-                <button type="button" className="button blocked-authorize-button"
+                <button type="button" className="button o-btn blocked-authorize-button"
                   title="Clear the block and move this task to AI Ready"
                   onClick={reopenBlockedTask} disabled={busy}>
                   Reopen
@@ -5439,18 +5439,18 @@ Details: ${queueRecoveryWarning}`;
               </div>}
               {editor.draft.prepfile && <span className="task-prepfile-save-hint">Save starts preparation; T3 starts the implementer after the context file is ready.</span>}
               {editor.mode === "edit" && editor.original?.kind === "epic" && <button type="button"
-                className="button secondary" onClick={() => openCreate(defaultCreateColumn(), editor.original!.id, editor.draft.category)} disabled={busy}>
+                className="button secondary o-btn" onClick={() => openCreate(defaultCreateColumn(), editor.original!.id, editor.draft.category)} disabled={busy}>
                 + Task under epic
               </button>}
               <span className="spacer" />
               {userQueueReview && editor.original?.id === userQueueReview.ids[userQueueReview.index] && (
                 <>
-                  <button type="button" className="button secondary queue-skip-button"
+                  <button type="button" className="button secondary o-btn queue-skip-button"
                     title="Leave this task unchanged and review the next task"
                     onClick={skipUserQueueTask} disabled={busy}>
                     Skip
                   </button>
-                  <button type="button" className="button queue-snooze-button"
+                  <button type="button" className="button o-btn queue-snooze-button"
                     title="Leave this task unchanged, hide it from User queue for 24 hours, and review the next task"
                     onClick={snoozeUserQueueTask} disabled={busy}>
                     Snooze 24h
@@ -5458,7 +5458,7 @@ Details: ${queueRecoveryWarning}`;
                 </>
               )}
               {editor.mode === "edit" && editor.original && <div className="editor-finish-menu">
-                <button type="button" className="button secondary editor-finish-trigger" aria-expanded={doneMenuOpen}
+                <button type="button" className="button secondary o-btn editor-finish-trigger" aria-expanded={doneMenuOpen}
                   title="Archive or finish this task" onClick={() => setDoneMenuOpen((value) => !value)} disabled={busy}>
                   ☰ ▴
                 </button>
@@ -5478,9 +5478,9 @@ Details: ${queueRecoveryWarning}`;
                 <span className="agent-notify-switch" aria-hidden="true" />
                 Notify agent
               </label>}
-              <button className="button editor-cancel-button" onClick={() => closeEditor(snapshot, false, true)} disabled={busy}>Cancel</button>
+              <button className="button o-btn editor-cancel-button" onClick={() => closeEditor(snapshot, false, true)} disabled={busy}>Cancel</button>
               <button
-                className={`button primary ${queueEdited ? "queue-save-release" : ""}`}
+                className={`button primary o-btn o-btn-primary ${queueEdited ? "queue-save-release" : ""}`}
                 title={transferTarget ? `Save and move task to ${transferTarget.name} (new ID will be assigned)` : queueEdited ? "Save your response and remove For user from this task" : "Save (Enter or Ctrl+S). Textareas keep Enter for new lines."}
                 onClick={() => saveEditor()}
                 disabled={

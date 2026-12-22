@@ -1,3 +1,4 @@
+import "./styles/omni.css"; // OmniUI tokens first; app CSS builds on the --o-* variables
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";

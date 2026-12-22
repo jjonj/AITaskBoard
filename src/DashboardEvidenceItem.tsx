@@ -194,10 +194,10 @@ export function DashboardEvidenceItem({ address, selectedIndex, onSelectedIndexC
       <span><strong>{items[0].task}</strong> · Original captures · Scroll sideways to compare</span>
       <div className="dashboard-evidence-rail-actions">
         <span aria-live="polite">{railActive + 1} / {items.length}</span>
-        <button type="button" className="button secondary"
+        <button type="button" className="button secondary o-btn"
           aria-label="Scroll to previous capture" disabled={railActive === 0}
           onClick={() => scrollToCard(railActive - 1)}>‹</button>
-        <button type="button" className="button secondary"
+        <button type="button" className="button secondary o-btn"
           aria-label="Scroll to next capture" disabled={railActive >= items.length - 1}
           onClick={() => scrollToCard(railActive + 1)}>›</button>
       </div>
@@ -223,9 +223,9 @@ export function DashboardEvidenceItem({ address, selectedIndex, onSelectedIndexC
           <h3 title={item.title}>{item.title}</h3>
           {item.caption && <p title={item.caption}>{item.caption}</p>}
           <div className="dashboard-evidence-card-actions">
-            <button type="button" className="button secondary"
+            <button type="button" className="button secondary o-btn"
               onClick={() => onSelectedIndexChange(index)}>Inspect larger</button>
-            {item.mediaPath && <button type="button" className="button secondary"
+            {item.mediaPath && <button type="button" className="button secondary o-btn"
               onClick={() => openSource(item)}>Open original ↗</button>}
           </div>
         </div>
@@ -244,13 +244,13 @@ export function DashboardEvidenceItem({ address, selectedIndex, onSelectedIndexC
               <strong title={chosen.title}>{chosen.title}</strong>
             </div>
             <div className="dashboard-lightbox-actions">
-              <button type="button" className="button secondary" aria-label="Previous image"
+              <button type="button" className="button secondary o-btn" aria-label="Previous image"
                 disabled={selectedIndex === 0}
                 onClick={() => onSelectedIndexChange(Math.max(0, selectedIndex! - 1))}>‹ Previous</button>
-              <button type="button" className="button secondary" aria-label="Next image"
+              <button type="button" className="button secondary o-btn" aria-label="Next image"
                 disabled={selectedIndex === items.length - 1}
                 onClick={() => onSelectedIndexChange(Math.min(items.length - 1, selectedIndex! + 1))}>Next ›</button>
-              <button ref={closeLightboxRef} type="button" className="button primary"
+              <button ref={closeLightboxRef} type="button" className="button primary o-btn o-btn-primary"
                 title="Return to evidence gallery (Esc)" onClick={() => onSelectedIndexChange(null)}>✕ Close</button>
             </div>
           </header>
@@ -262,14 +262,14 @@ export function DashboardEvidenceItem({ address, selectedIndex, onSelectedIndexC
               {chosen.caption && <p>{chosen.caption}</p>}
               {chosen.capturedAt && <small>Captured {displayDate(chosen.capturedAt)}</small>}
             </div>
-            {chosen.mediaPath && <button type="button" className="button secondary"
+            {chosen.mediaPath && <button type="button" className="button secondary o-btn"
               onClick={() => openSource(chosen)}>Open original in Fomni ↗</button>}
           </footer>
         </div>
       </div>,
       document.body,
     )}
-    {(error || streamError) && <div className="error-banner" role="alert">{error || streamError}</div>}
+    {(error || streamError) && <div className="o-note o-note-bar" data-tone="bad" role="alert">{error || streamError}</div>}
     {copyMenu}
   </section>;
 }

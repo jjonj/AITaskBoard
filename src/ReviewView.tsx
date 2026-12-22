@@ -9,7 +9,7 @@ import type { Task } from "./types";
 import { isUserQueueEligible } from "./userQueueEligibility";
 import { inboxRequestKey, isInboxItemSnoozed, type InboxSnoozes } from "./inboxSnoozes";
 import { VisualReviewInspector } from "./VisualReviewInspector";
-import { InboxQueueSidebar, type InboxQueueItem } from "./InboxQueueSidebar";
+import { InboxQueueSidebar, COLUMN_TONE, columnLabel, plainTitle, type InboxQueueItem } from "./InboxQueueSidebar";
 import { InboxResponseFooter, reviewOutcomes } from "./InboxResponseFooter";
 import { InboxRichText } from "./InboxRichText";
 import { InboxCheckboxTable, parseCheckboxTable, checkboxRowCount, formatCheckboxAnswers, type CheckboxAnswers } from "./InboxCheckboxTable";
@@ -102,6 +102,9 @@ export function ReviewView({ project, onClose, editorOpen = false, initialTaskId
   const [allBoards, setAllBoards] = useState(false);
   const [showResolved, setShowResolved] = useState(false);
   const [items, setItems] = useState<QueueItem[]>([]);
+  // The list is polled: a failed poll shows its message only until the next one succeeds.
+  const [loaded, setLoaded] = useState(false);
+  const [loadError, setLoadError] = useState("");
   const [selectedKey, setSelectedKey] = useState("");
   const initialSelectionApplied = useRef(false);
   // An Inbox opened empty is intentionally allowed to show its empty state.
@@ -353,6 +356,8 @@ export function ReviewView({ project, onClose, editorOpen = false, initialTaskId
         closeRef.current();
         return;
       }
+      setLoaded(true);
+      setLoadError("");
       setItems(pending);
       if (initialTaskId && !initialSelectionApplied.current) {
         initialSelectionApplied.current = true;
@@ -368,7 +373,7 @@ export function ReviewView({ project, onClose, editorOpen = false, initialTaskId
       }
       // Do not erase a submission error on every three-second queue refresh.
     } catch (cause) {
-      setError(`Unable to load review queue: ${String(cause)}`);
+      setLoadError(`Unable to load review queue: ${String(cause)}`);
     }
   }, [project, allBoards, showResolved, userTasks, snoozedLocally, initialTaskId]);
 
@@ -1064,8 +1069,8 @@ export function ReviewView({ project, onClose, editorOpen = false, initialTaskId
             <p>HTML preview unavailable · {artifact.label}</p>)}
           {isAnimationLabEmbed(artifact) && embedPlayback && (
             <div className="review-animation-controls" onClick={(event) => event.stopPropagation()}>
-              <button className="button secondary" type="button" onClick={() => sendEmbedCommand("play")}>Play</button>
-              <button className="button secondary" type="button" onClick={() => sendEmbedCommand("pause")}>Pause</button>
+              <button className="button secondary o-btn" type="button" onClick={() => sendEmbedCommand("play")}>Play</button>
+              <button className="button secondary o-btn" type="button" onClick={() => sendEmbedCommand("pause")}>Pause</button>
               <input aria-label="Animation time" type="range" min={0} max={embedPlayback.duration || 1}
                 step={0.01} value={embedPlayback.t}
                 onChange={(event) => {
@@ -1145,7 +1150,7 @@ export function ReviewView({ project, onClose, editorOpen = false, initialTaskId
       resolved={resolved}
       closedWithoutDecision={closedWithoutDecision}
       awaitingNextRound={awaitingNextRound}
-      error={backgroundError || error}
+      error={loadError || backgroundError || error}
       primaryVerdict={primaryVerdict}
       primaryReady={primaryReady}
       submit={submit}
@@ -1165,10 +1170,11 @@ export function ReviewView({ project, onClose, editorOpen = false, initialTaskId
   return (
     <section className="review-shell" onPaste={onInboxPaste}
       onDragOver={event => event.preventDefault()} onDrop={onInboxDrop}>
-      <button className="button secondary review-close review-close-corner" type="button"
+      <button className="button secondary o-btn review-close review-close-corner" type="button"
         title="Close Inbox (Esc)" aria-label="Close Inbox" onClick={onClose}>×</button>
       <InboxQueueSidebar
         items={items}
+        loading={!loaded}
         selectedKey={selectedKey}
         onSelect={selectInboxItem}
         allBoards={allBoards}
@@ -1180,26 +1186,26 @@ export function ReviewView({ project, onClose, editorOpen = false, initialTaskId
         counts={queueCounts}
       />
       <section className="review-main">
-        <div className="review-scroll">
-        {(backgroundError || error) && <div className="error-banner" role="alert">{backgroundError || error}</div>}
+        <div className={"review-scroll" + (reviewTask && !isVisualReview ? " is-page" : "")}>
+        {(loadError || backgroundError || error) && <div className="o-note o-note-bar" data-tone="bad" role="alert">{loadError || backgroundError || error}</div>}
         {!reviewTask ? (
           <div className="review-placeholder">
-            <p>{pendingResponseCount ? "No more items to review — saving your response in the background." : "All caught up."}</p>
-            {lastAnswered && <button type="button" className="button secondary"
+            <p>{!loaded ? "Loading…" : pendingResponseCount ? "No more items to review — saving your response in the background." : "All caught up."}</p>
+            {lastAnswered && <button type="button" className="button secondary o-btn"
               disabled={saving} onClick={() => void undoLastAnswer()}>
               ↶ Undo last answer · {lastAnswered.before.id}
             </button>}
           </div>
         ) : !isVisualReview ? (
-          <div className="review-human-stage">
-            <header className="review-heading">
+          <div className="o-page">
+            <header className="o-head">
               <div>
-                <small className="inbox-task-heading-kicker">{reviewTask.project} · {reviewTask.task.id} · TASK</small>
-                <h2 className="inbox-task-heading-title" title={reviewTask.task.title}>{reviewTask.task.title}</h2>
+                <small>{reviewTask.project}, {reviewTask.task.id}</small>
+                <h2 className="o-title" title={reviewTask.task.title}>{plainTitle(reviewTask.task.title)}</h2>
               </div>
-              <div className="flex items-center gap-2">
-                {!reviewTask.historical && <button type="button" className={"inbox-priority-button" +
-                  (reviewTask.task.attention.includes("priority") ? " is-priority" : "")}
+              <div className="o-acts">
+                <span className="o-badge" data-tone={COLUMN_TONE[reviewTask.task.column]}>{columnLabel(reviewTask.task.column)}</span>
+                {!reviewTask.historical && <button type="button" className="button secondary o-btn"
                   aria-pressed={reviewTask.task.attention.includes("priority")}
                   aria-label={reviewTask.task.attention.includes("priority")
                     ? "Remove Priority from " + reviewTask.task.id
@@ -1207,19 +1213,18 @@ export function ReviewView({ project, onClose, editorOpen = false, initialTaskId
                   title={reviewTask.task.attention.includes("priority")
                     ? "Priority enabled · click to remove" : "Mark Priority so agents handle this task sooner"}
                   disabled={saving} onClick={() => void toggleInboxPriority(reviewTask)}>
-                  <span aria-hidden="true">!</span> {reviewTask.task.attention.includes("priority") ? "Priority" : "Prioritize"}
+                  {reviewTask.task.attention.includes("priority") ? "Priority: on" : "Prioritize"}
                 </button>}
                 {(reviewTask.task.claimed_by || reviewTask.task.live?.with_me) && (
-                  <button type="button" className="button secondary"
+                  <button type="button" className="button secondary o-btn"
                     aria-label={`Open session for ${reviewTask.task.id}`}
                     disabled={openingTaskSession}
                     onClick={() => void openReviewTaskSession(reviewTask)}>
                     {openingTaskSession ? "Opening…" : "Open Session"}
                   </button>
                 )}
-                <span className={`inbox-task-column-chip column-${reviewTask.task.column}`}>{reviewTask.task.column === "blocked" ? "Waiting" : reviewTask.task.column}</span>
                 {!reviewTask.historical && <div className="inbox-more-wrap">
-                  <button className="button secondary" type="button" aria-label="More Inbox actions"
+                  <button className="button secondary o-btn" type="button" aria-label="More Inbox actions"
                     aria-expanded={moreOpen} onClick={() => setMoreOpen(value => !value)}>⋯</button>
                   {moreOpen && <div className="inbox-more-menu">
                     <button type="button" disabled={saving} onClick={() => void moveSelectedToDraft()}>Move to Draft</button>
@@ -1228,26 +1233,26 @@ export function ReviewView({ project, onClose, editorOpen = false, initialTaskId
                 </div>}
               </div>
             </header>
-            <div className="review-workspace review-human-workspace">
-              <div className="review-stage-column">
-                <div className="review-user-fields">
-                  {reviewTask.historical ? <div className="review-user-question">
-                    <strong>Past decision · {reviewTask.task.question?.request_type === "verification" ? "Verification" : "Response"}</strong>
+            <div className="o-body o-with-aside">
+              <div className="inbox-answer">
+                  {reviewTask.historical ? <div className="o-note">
+                    <strong>Past decision: {reviewTask.task.question?.request_type === "verification" ? "verification" : "response"}</strong>
                     {reviewTask.task.question?.prompt && <InboxRichText task={reviewTask.task}
-                      text={reviewTask.task.question.prompt} onError={setError} className="inbox-question-markdown" />}
+                      text={reviewTask.task.question.prompt} onError={setError} />}
                     <p><strong>Answer: </strong>{reviewTask.task.question?.answer}</p>
                   </div> : <>
                   {reviewTask.task.question?.prompt && (
-                    <div className="review-user-question">
+                    <><div className="o-note" data-tone="accent"><div>
                       {checkboxTable ? <>
                         {!!checkboxTable.before && <InboxRichText task={reviewTask.task}
-                          text={checkboxTable.before} onError={setError} className="inbox-question-markdown" />}
+                          text={checkboxTable.before} onError={setError} />}
                         <InboxCheckboxTable table={checkboxTable} answers={checkboxAnswers}
                           disabled={saving} onChange={changeCheckboxAnswers} />
                         {!!checkboxTable.after && <InboxRichText task={reviewTask.task}
-                          text={checkboxTable.after} onError={setError} className="inbox-question-markdown" />}
+                          text={checkboxTable.after} onError={setError} />}
                       </> : <InboxRichText task={reviewTask.task} text={reviewTask.task.question.prompt}
-                        onError={setError} className="inbox-question-markdown" />}
+                        onError={setError} />}
+                      </div></div>
                       {!!reviewTask.task.question.options?.length && !checkboxTable &&
                         // For final verification, Done and Needs changes in
                         // the question are the same actions as the footer.
@@ -1259,21 +1264,20 @@ export function ReviewView({ project, onClose, editorOpen = false, initialTaskId
                             /^(done|approve|approved|accept|accepted)$/i.test(option.trim())) &&
                           reviewTask.task.question.options.some(option =>
                             /^(needs changes|request changes|reopen|reject|rejected)$/i.test(option.trim()))) &&
-                        <div className="review-user-choice"
+                        <div className="o-choices"
                         role="group" aria-label="Choose your answer">
                         {reviewTask.task.question.options.map((value) =>
                           <button type="button" key={value}
                             disabled={saving} aria-pressed={userAnswer === value}
-                            className={userAnswer === value ? "button primary" : "button secondary"}
+                            className="o-choice"
                             onClick={() => { setUserAnswer(value); setKeepForUser(false); }}>
-                            <span className="review-choice-marker" aria-hidden="true">{userAnswer === value ? "✓" : ""}</span>
-                            <span>{value}</span>
+                            {value}
                           </button>)}
                       </div>}
-                    </div>
+                    </>
                   )}
-                  <label>{reviewTask.task.question?.options.length || checkboxTable ? "Add a note (optional)" : "Your answer"}
-                    <textarea onKeyDown={(event) => {
+                  <div className="o-field"><label htmlFor="inbox-answer-text">{reviewTask.task.question?.options.length || checkboxTable ? "Add a note (optional)" : "Your answer"}</label>
+                    <textarea id="inbox-answer-text" className="o-input" onKeyDown={(event) => {
                       if (event.key === "Enter" && !event.shiftKey && !event.ctrlKey && !event.metaKey) {
                         event.preventDefault();
                         void submitUser();
@@ -1284,63 +1288,62 @@ export function ReviewView({ project, onClose, editorOpen = false, initialTaskId
                     }}
                       rows={4} placeholder={reviewTask.task.question?.options.length || checkboxTable
                         ? "Optional explanation or extra instructions…" : "Write your answer…"} />
-                  </label>
-                  <button type="button" className="button secondary inbox-attach-button"
+                  </div>
+                  <button type="button" className="button secondary o-btn inbox-attach-button"
                     onClick={() => void browseInboxFiles()}>+ Images / local files…</button>
                   {inboxImages.length > 0 && inboxImagePreview}
 
                   {(reviewTask.task.kind === "for_user" || reviewTask.task.attention.includes("needs-user")) &&
-                    <label className="review-user-checkbox">
-                      <input type="checkbox" checked={keepForUser}
+                    <label className="o-acts">
+                      <input className="o-check" type="checkbox" checked={keepForUser}
                         onChange={(event) => setKeepForUser(event.target.checked)} />
                       Keep marked For user
                     </label>}
                   </>}
-                </div>
               </div>
-              <div className="review-feedback-rail review-human-details">
-                <strong>{reviewTask.historical ? "Decision history" : "After you respond"}</strong>
-                <p>{reviewTask.historical ? "This response was already submitted. You can inspect the original task without changing its verdict." :
+              <aside className="inbox-context">
+                <h3 className="o-label">{reviewTask.historical ? "Decision history" : "After you respond"}</h3>
+                <p className="o-hint">{reviewTask.historical ? "This response was already submitted. You can inspect the original task without changing its verdict." :
                   reviewTask.task.question?.request_type === "verification" || reviewTask.task.column === "done"
                     ? "Done accepts the finished work. Needs changes sends it back for implementation."
-                    : "Submit sends your answer to AI Ready. Done · Keep current closes the task without changes."}</p>
-                <details className="review-task-context" open>
-                  <summary>Task context & links</summary>
+                    : "Submit sends your answer to AI Ready. Done, keep current closes the task without changes."}</p>
+                <details className="o-fold" open>
+                  <summary>Task context and links</summary>
                   <InboxRichText task={reviewTask.task}
                     text={parseDescriptionTimeline(reviewTask.task.description).initial || "No additional context."}
                     onError={setError} />
                   {parseDescriptionTimeline(reviewTask.task.description).updates.slice(-3).map((entry, index) =>
-                    <div key={index} className="inbox-context-update">
-                      <strong>{entry.kind === "user-note" ? "Note to AI" : "Task update"}</strong>
+                    <div key={index}>
+                      <h4 className="o-label">{entry.kind === "user-note" ? "Note to AI" : "Task update"}</h4>
                       <InboxRichText task={reviewTask.task} text={entry.text} onError={setError} />
                     </div>)}
                   {!!reviewTask.task.user_notes.trim() && <>
-                    <strong>User notes</strong>
+                    <h4 className="o-label">User notes</h4>
                     <InboxRichText task={reviewTask.task} text={reviewTask.task.user_notes} onError={setError} />
                   </>}
                   {!!reviewTask.task.ai_notes.trim() && <>
-                    <strong>AI notes</strong>
+                    <h4 className="o-label">AI notes</h4>
                     <InboxRichText task={reviewTask.task} text={reviewTask.task.ai_notes} onError={setError} />
                   </>}
                 </details>
-                <details className="review-task-context">
-                  <summary>Requirements {!reviewTask.historical && userCriteria.trim() && "· editable"}</summary>
-                  <textarea aria-label="Acceptance criteria" value={userCriteria} readOnly={reviewTask.historical} onChange={event => {
+                <details className="o-fold">
+                  <summary>Requirements{!reviewTask.historical && userCriteria.trim() && " (editable)"}</summary>
+                  <textarea className="o-input" aria-label="Acceptance criteria" value={userCriteria} readOnly={reviewTask.historical} onChange={event => {
                     setUserCriteria(event.currentTarget.value);
                     setKeepForUser(false);
                   }} rows={5} placeholder="One criterion per line" />
                 </details>
-                <div className="review-human-task-links">
-                  <small>{reviewTask.task.category || "Uncategorized"}</small>
+                <div className="o-acts">
+                  <small className="o-muted">{reviewTask.task.category || "Uncategorized"}</small>
                   {reviewTask.path === project.path && (
-                    <button className="button secondary" type="button"
+                    <button className="button secondary o-btn" type="button"
                       onClick={() => onOpenUserTask?.(reviewTask.task)}>Open full task ↗</button>
                   )}
                 </div>
-              </div>
+              </aside>
             </div>
             {reviewTask.historical ?
-              <footer className="inbox-response-footer"><span className="inbox-response-summary">Past decision · Read-only</span></footer> :
+              <footer className="o-bar">Past decision, read-only</footer> :
             <InboxResponseFooter
               mode="reply"
               outcome="respond"
@@ -1351,17 +1354,14 @@ export function ReviewView({ project, onClose, editorOpen = false, initialTaskId
               onComplete={() => void submitUser(true)}
               completeLabel={reviewTask.task.attention.includes("question") &&
                 reviewTask.task.column !== "done" && reviewTask.task.question?.request_type !== "verification"
-                ? "Done · Keep current" : "Done"}
+                ? "Done, keep current" : "Done"}
               onReopen={reviewTask.task.question?.request_type === "verification" || reviewTask.task.column === "done" ? () => void submitUser(false, true) : undefined}
               onUndoLast={lastAnswered ? () => void undoLastAnswer() : undefined}
               notePresent={!!userNote.trim() || !!userAnswer.trim() || inboxImages.length > 0}
               submitDisabled={!!checkboxTable && checkboxRowCount(checkboxTable.rows, checkboxAnswers) === 0}
               busy={saving}
               summary={reviewTask.task.kind === "for_user"
-                ? "Submit instructions or finish the human task"
-                : reviewTask.task.question?.request_type === "verification" || reviewTask.task.column === "done"
-                  ? "Done accepts; Needs changes reopens"
-                  : "Submit → AI Ready · Done keeps current implementation"}
+                ? "Submit instructions or finish the human task" : undefined}
             />}
           </div>
         ) : !round ? (
@@ -1377,11 +1377,11 @@ export function ReviewView({ project, onClose, editorOpen = false, initialTaskId
             <div className="review-workspace">
               <div className="review-stage-column">
             <div className="review-toolbar" role="toolbar" aria-label="Review tools">
-              <button type="button" className={pinMode ? "button primary review-pin-toggle" : "button secondary review-pin-toggle"}
+              <button type="button" className={pinMode ? "button primary o-btn o-btn-primary review-pin-toggle" : "button secondary o-btn review-pin-toggle"}
                 disabled={resolved}
                 onClick={() => setPinMode((current) => !current)} aria-pressed={pinMode}>
                 Pin (P){pins.length > 0 && <span className="review-pin-count" aria-label={`${pins.length} pins`}>{pins.length}</span>}</button>
-              <button type="button" className={gameZoom ? "button primary" : "button secondary"}
+              <button type="button" className={gameZoom ? "button primary o-btn o-btn-primary" : "button secondary o-btn"}
                 onClick={() => setGameZoom((current) => !current)} aria-pressed={gameZoom}>Game zoom (Z)</button>
               {playable.some(isWeb) &&
                 <label>Viewport <select value={iframeWidth} onChange={(event) => setIframeWidth(Number(event.target.value))}>
@@ -1392,7 +1392,7 @@ export function ReviewView({ project, onClose, editorOpen = false, initialTaskId
                   <option value={390}>Phone · 390px</option>
                 </select></label>}
               {round.mode === "approve" && (
-                <button type="button" className={onion ? "button primary" : "button secondary"}
+                <button type="button" className={onion ? "button primary o-btn o-btn-primary" : "button secondary o-btn"}
                   onClick={() => setOnion((current) => !current)} aria-pressed={onion}>Overlay (V)</button>
               )}
               <span className="review-shortcuts"><kbd>J</kbd>/<kbd>K</kbd> queue · <kbd>1</kbd>–<kbd>4</kbd> options ·
@@ -1536,11 +1536,11 @@ export function ReviewView({ project, onClose, editorOpen = false, initialTaskId
               </>}
             </span>
             {!resolved && <>
-              <button type="button" className="button danger review-decision-reject" disabled={saving}
+              <button type="button" className="button danger o-btn o-btn-danger review-decision-reject" disabled={saving}
                 onClick={() => void submit("rejected")}>Reject <kbd>R</kbd></button>
-              <button type="button" className="button secondary review-decision-more" disabled={saving}
+              <button type="button" className="button secondary o-btn review-decision-more" disabled={saving}
                 onClick={() => void submit("more-variants")}>More variants <kbd>M</kbd></button>
-              <button type="button" className="button primary review-decision-primary" disabled={saving || !primaryReady}
+              <button type="button" className="button primary o-btn o-btn-primary review-decision-primary" disabled={saving || !primaryReady}
                 title={primaryReady ? undefined : round.mode === "pick" ? "Pick a candidate first" : `Rank at least ${round.top_k} candidates first`}
                 onClick={() => void submit(primaryVerdict)}>
                 {saving ? "Sending…" : <>{primaryLabel} <kbd>Enter</kbd></>}</button>

@@ -99,7 +99,7 @@ export function InboxRichText({ task, text, className = "", onError }: Props) {
       onError(`Could not open "${href}": ${String(error)}`));
   };
   const anchor = (href: string, label: ReactNode, key?: string) =>
-    <a key={key} href={href} className="inbox-resource-link"
+    <a key={key} href={href} className="o-link"
       title={decodeLink(href) + "\nRight-click to copy link"}
       onClick={(event) => { event.preventDefault(); launch(href); }}
       onContextMenu={(event) => {
@@ -126,7 +126,7 @@ export function InboxRichText({ task, text, className = "", onError }: Props) {
     if (offset < child.length) pieces.push(child.slice(offset));
     return pieces;
   });
-  return <div className={`markdown-content inbox-rich-text ${className}`}>
+  return <div className={`markdown-content o-text ${className}`}>
     <ReactMarkdown remarkPlugins={[remarkGfm]} urlTransform={(url) => url} components={{
       a: ({ href, children }) => href && isResourceLink(decodeLink(href))
         ? anchor(href, children)

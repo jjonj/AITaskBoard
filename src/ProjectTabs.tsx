@@ -930,13 +930,13 @@ export function ProjectTabs({ Board }: Props) {
                   </div>
                   {pendingArchiveId === project.id ? (
                     <div className="global-board-actions">
-                      <button type="button" className="button secondary" disabled={working}
+                      <button type="button" className="button secondary o-btn" disabled={working}
                         onClick={() => setPendingArchiveId(null)}>Cancel</button>
-                      <button type="button" className="button danger" disabled={working}
+                      <button type="button" className="button danger o-btn o-btn-danger" disabled={working}
                         onClick={() => void archiveBoard(project)}>Confirm archive</button>
                     </div>
                   ) : (
-                    <button type="button" className="button secondary" disabled={working || catalog.projects.length < 2}
+                    <button type="button" className="button secondary o-btn" disabled={working || catalog.projects.length < 2}
                       title={catalog.projects.length < 2 ? "Keep at least one active TaskBoard" : "Hide this TaskBoard without deleting files"}
                       onClick={() => setPendingArchiveId(project.id)}>Archive…</button>
                   )}
@@ -950,14 +950,14 @@ export function ProjectTabs({ Board }: Props) {
                   <div className="global-board-description">
                     <strong>{project.name}</strong><small title={project.path}>{project.path}</small>
                   </div>
-                  <button type="button" className="button primary" disabled={working}
+                  <button type="button" className="button primary o-btn o-btn-primary" disabled={working}
                     onClick={() => void unarchiveBoard(project)}>Unarchive</button>
                 </div>
               )) : <p className="global-boards-empty">No archived TaskBoards.</p>}
             </div>
             {error && <div className="project-form-error" role="alert">{error}</div>}
             <div className="project-dialog-actions">
-              <button type="button" className="button secondary" disabled={working}
+              <button type="button" className="button secondary o-btn" disabled={working}
                 onClick={() => { setGlobalSettingsOpen(false); setPendingArchiveId(null); setError(""); }}>Close</button>
             </div>
           </section>
@@ -989,9 +989,9 @@ export function ProjectTabs({ Board }: Props) {
                     <input autoFocus={index === 0} value={folder}
                       placeholder="Choose a source / working folder"
                       onChange={(event) => updateFolder(index, event.currentTarget.value)} />
-                    <button type="button" className="button secondary"
+                    <button type="button" className="button secondary o-btn"
                       disabled={working} onClick={() => void browseFolder(index)}>Browse…</button>
-                    {folders.length > 1 && <button type="button" className="button secondary project-folder-remove"
+                    {folders.length > 1 && <button type="button" className="button secondary o-btn project-folder-remove"
                       aria-label={`Remove folder ${index + 1}`} disabled={working}
                       onClick={() => setFolders((current) => current.filter((_, i) => i !== index))}>×</button>}
                   </div>
@@ -1037,16 +1037,16 @@ export function ProjectTabs({ Board }: Props) {
                 {confirmCloseTab ? (
                   <div className="project-close-confirm">
                     <span>Archive {name}?</span>
-                    <button type="button" className="button secondary" disabled={working}
+                    <button type="button" className="button secondary o-btn" disabled={working}
                       onClick={() => setConfirmCloseTab(false)}>Keep tab</button>
-                    <button type="button" className="button danger" disabled={working}
+                    <button type="button" className="button danger o-btn o-btn-danger" disabled={working}
                       onClick={() => {
                         const project = catalog.projects.find((item) => item.id === editingId);
                         if (project) void archiveBoard(project, true);
                       }}>Confirm archive</button>
                   </div>
                 ) : (
-                  <button type="button" className="button secondary project-settings-close"
+                  <button type="button" className="button secondary o-btn project-settings-close"
                     disabled={working} onClick={() => setConfirmCloseTab(true)}>
                     Archive TaskBoard…
                   </button>
@@ -1071,9 +1071,9 @@ export function ProjectTabs({ Board }: Props) {
             <p className="project-add-hint">New IDs: {taskPrefix || "?"}-0001 / {epicPrefix || "?"}-0001. Existing task IDs, links and files stay unchanged. These settings are stored in the project's _board.md for CLI --root compatibility.</p>
             {error && <div className="project-form-error" role="alert">{error}</div>}
             <div className="project-dialog-actions">
-              <button type="button" className="button secondary" disabled={working}
+              <button type="button" className="button secondary o-btn" disabled={working}
                 onClick={() => { setDialogMode(null); setError(""); }}>Cancel</button>
-              <button type="button" className="button primary"
+              <button type="button" className="button primary o-btn o-btn-primary"
                 disabled={working || (dialogMode === "create" && !name.trim())}
                 onClick={() => void saveDialog()}>
                 {working ? "Saving…" : dialogMode === "create" ? "Add project" : "Save settings"}

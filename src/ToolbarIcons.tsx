@@ -1,7 +1,8 @@
 // Small stroke icons for the top toolbar and the More menu.
 // All use currentColor so they follow button/menu text colour.
 type IconName = "undo" | "refresh" | "collapse" | "expand" | "more" | "column" | "releases"
-  | "agents" | "blockers" | "user" | "dump" | "folder" | "plus";
+  | "agents" | "blockers" | "user" | "dump" | "folder" | "plus"
+  | "check" | "edit" | "close" | "shrink";
 
 const PATHS: Record<IconName, string> = {
   undo: "M7 5 3.5 8.5 7 12M4 8.5h7.5a4.5 4.5 0 0 1 0 9H9",
@@ -17,6 +18,10 @@ const PATHS: Record<IconName, string> = {
   dump: "M4 5h12M4 9h12M4 13h8M4 17h5",
   folder: "M2.5 5.5h5l1.5 2h8.5v8.5h-15z",
   plus: "M10 4v12M4 10h12",
+  check: "M4.5 10.5l3.5 3.5 7.5-8",
+  edit: "M12.5 4.5l3 3L7 16H4v-3zM11 6l3 3",
+  close: "M5.5 5.5l9 9M14.5 5.5l-9 9",
+  shrink: "M10 3.5v13M3 10h4.5M5.5 7.5 8 10l-2.5 2.5M17 10h-4.5M14.5 7.5 12 10l2.5 2.5",
 };
 
 export function ToolbarIcon({ name, size = 15 }: { name: IconName; size?: number }) {

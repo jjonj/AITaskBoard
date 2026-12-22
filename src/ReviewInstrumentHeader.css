@@ -13,17 +13,17 @@
   height: 50px;
   padding: 6px 11px;
   gap: 9px;
-  border-bottom: 1px solid #405c6d;
-  background: #1a2935;
+  border-bottom: 1px solid var(--o-faint);
+  background: var(--o-surface2);
 }
 .review-instrument-navigation {
   display: inline-flex;
   align-items: stretch;
   flex: none;
-  border: 1px solid #526b7d;
+  border: 1px solid var(--o-faint);
   border-radius: 7px;
   overflow: hidden;
-  background: #1c3041;
+  background: var(--o-surface3);
 }
 .review-visual-inspector .review-instrument-icon {
   width: 36px;
@@ -34,12 +34,12 @@
   border: none;
   border-radius: 0;
   padding: 0;
-  color: #d9e9f4;
+  color: var(--o-text);
   background: transparent;
   cursor: pointer;
 }
 .review-visual-inspector .review-instrument-icon + .review-instrument-icon {
-  border-left: 1px solid #496175;
+  border-left: 1px solid var(--o-faint);
 }
 .review-instrument-icon svg,
 .review-instrument-action svg {
@@ -50,24 +50,24 @@
 }
 .review-instrument-icon:hover:not([aria-disabled="true"]),
 .review-instrument-action:hover {
-  background: #345369;
+  background: var(--o-border-strong);
 }
-.review-instrument-icon.exit:hover { background: #62414b; color: #ffdee1; }
+.review-instrument-icon.exit:hover { background: var(--o-cat-7); color: var(--o-bad); }
 .review-instrument-icon[aria-disabled="true"] {
-  color: #758b9b;
+  color: var(--o-muted);
   cursor: default;
 }
 .review-instrument-icon:focus-visible,
 .review-instrument-action:focus-visible,
 .review-instrument-menu button:focus-visible {
-  outline: 2px solid #a6dcf4;
+  outline: 2px solid var(--o-accent-text);
   outline-offset: -2px;
 }
 .review-instrument-id {
   flex: none;
   padding: 0 10px 0 3px;
-  border-right: 1px solid #506779;
-  color: #b9d3e5;
+  border-right: 1px solid var(--o-faint);
+  color: var(--o-text);
   font-size: 11px;
   font-weight: 750;
   white-space: nowrap;
@@ -83,19 +83,10 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: #eef5fc;
+  color: var(--o-text);
   font-size: 13px;
   font-weight: 730;
   line-height: 1.25;
-}
-.review-visual-inspector .review-instrument-state {
-  flex: none;
-  padding: 3px 7px;
-  border-radius: 5px;
-  font-size: 10px;
-  text-transform: none;
-  letter-spacing: 0;
-  white-space: nowrap;
 }
 .review-instrument-actions {
   display: inline-flex;
@@ -103,9 +94,9 @@
   gap: 2px;
   flex: none;
   padding: 3px;
-  border: 1px solid #465f72;
+  border: 1px solid var(--o-faint);
   border-radius: 8px;
-  background: #213747;
+  background: var(--o-surface3);
 }
 .review-visual-inspector .review-instrument-action {
   width: 32px;
@@ -117,29 +108,29 @@
   border: none;
   border-radius: 5px;
   padding: 0;
-  color: #cbdce8;
+  color: var(--o-text);
   background: transparent;
   cursor: pointer;
 }
 .review-visual-inspector .review-instrument-action.active {
-  background: #cbe5f1;
-  color: #163247;
+  background: var(--o-accent-text);
+  color: var(--o-surface3);
 }
 .review-visual-inspector .review-instrument-action.active:hover {
-  background: #e0f1fa;
+  background: var(--o-accent-text);
 }
 .review-instrument-more .review-instrument-menu {
   min-width: 235px;
   padding: 6px;
-  background: #223646;
-  border-color: #617f94;
+  background: var(--o-surface3);
+  border-color: var(--o-faint);
 }
 .review-instrument-menu-caption {
-  color: #aac3d2;
+  color: var(--o-text);
   font-size: 11px;
   line-height: 1.45;
   padding: 7px 9px 11px;
-  border-bottom: 1px solid #4a6173;
+  border-bottom: 1px solid var(--o-faint);
   margin-bottom: 4px;
   max-width: 260px;
 }
@@ -155,15 +146,15 @@
   flex: none;
   font: inherit;
   font-size: 10px;
-  color: #adcadd;
-  border: 1px solid #48697f;
-  background: #1c2d3c;
+  color: var(--o-muted);
+  border: 1px solid var(--o-faint);
+  background: var(--o-surface3);
   border-radius: 4px;
   padding: 3px 5px;
 }
 .review-instrument-menu-divider {
   height: 1px;
-  background: #435b6c;
+  background: var(--o-faint);
   margin: 5px 6px;
 }
 @media (max-width: 1120px) {
@@ -185,9 +176,6 @@
    the entire review workspace and squeezed the gallery to ~20px. */
 .review-visual-inspector.instrument-review .review-visual-body.dashboard-review {
   grid-template-rows: minmax(0, calc(var(--dashboard-controls-height, 176px) - 72px)) 72px 10px minmax(0, 1fr);
-}
-.review-visual-inspector.instrument-review .review-visual-body.dashboard-review .inbox-response-footer {
-  overflow-y: auto;
 }
 @media (max-width: 720px) {
   .review-visual-inspector.instrument-review .review-visual-body.dashboard-review {

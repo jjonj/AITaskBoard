@@ -1,6 +1,6 @@
 ﻿.inbox-checkbox-table {
   margin: 12px 0;
-  border: 1px solid var(--border-color, #8886);
+  border: 1px solid var(--border-color, color-mix(in srgb, var(--o-muted) 40%, transparent));
   border-radius: 10px;
   overflow: hidden;
 }
@@ -10,15 +10,15 @@
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  background: #8881;
+  background: color-mix(in srgb, var(--o-muted) 7%, transparent);
 }
 .inbox-checkbox-table-top span,
 .inbox-checkbox-table-bottom { font-size: .88rem; opacity: .82; }
 .inbox-checkbox-table-scroll { overflow-x: auto; }
 .inbox-checkbox-table table { width: 100%; border-collapse: collapse; text-align: left; }
 .inbox-checkbox-table th,
-.inbox-checkbox-table td { padding: 12px; border-bottom: 1px solid #8883; vertical-align: top; }
-.inbox-checkbox-table thead { background: #8882; }
+.inbox-checkbox-table td { padding: 12px; border-bottom: 1px solid color-mix(in srgb, var(--o-muted) 20%, transparent); vertical-align: top; }
+.inbox-checkbox-table thead { background: color-mix(in srgb, var(--o-muted) 13%, transparent); }
 .inbox-checkbox-table tbody th { min-width: 100px; max-width: 260px; overflow-wrap: anywhere; }
 .inbox-checkbox-choices { display: flex; flex-wrap: wrap; gap: 8px 14px; }
 .inbox-checkbox-choices label { display: flex; align-items: center; gap: 6px; cursor: pointer; }

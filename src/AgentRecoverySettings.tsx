@@ -52,8 +52,8 @@ export function AgentRecoverySettings({boardPath,onClose}:Props) {
       </div>}
       {error && <p className="agent-recovery-error" role="alert">{error}</p>}
       <footer>
-        <button type="button" className="button secondary" onClick={onClose}>Cancel</button>
-        <button type="button" className="button primary" disabled={!current || !draft || busy}
+        <button type="button" className="button secondary o-btn" onClick={onClose}>Cancel</button>
+        <button type="button" className="button primary o-btn o-btn-primary" disabled={!current || !draft || busy}
           onClick={()=>void save()}>{busy?"Saving...":"Save recovery settings"}</button>
       </footer>
     </section>

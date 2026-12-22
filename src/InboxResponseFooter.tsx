@@ -47,15 +47,15 @@ export function InboxResponseFooter({
   busy, disabled = false, submitDisabled = false, summary,
 }: Props) {
   const [snooze, setSnooze] = useState<number>(24 * 60 * 60 * 1000);
-  return <footer className="inbox-response-footer" aria-label="Inbox response actions">
-    <div className="inbox-response-left">
-      {onUndoLast && <button className="button secondary inbox-undo-answer" type="button"
+  return <footer className="o-bar inbox-response-footer" aria-label="Inbox response actions">
+    <div className="o-acts">
+      {onUndoLast && <button className="button secondary o-btn" type="button"
         disabled={busy} onClick={onUndoLast} title="Return to the last answered question">↶ Undo last answer</button>}
-      <button className="button secondary" type="button" disabled={busy} onClick={onSkip}>Skip</button>
+      <button className="button secondary o-btn" type="button" disabled={busy} onClick={onSkip}>Skip</button>
       <div className="inbox-response-snooze">
-        <button className="button secondary" type="button" disabled={busy}
+        <button className="button secondary o-btn" type="button" disabled={busy}
           onClick={() => onSnooze(snooze)} title="Hide this item for the chosen duration">Snooze</button>
-        <select aria-label="Snooze duration" value={snooze} disabled={busy}
+        <select className="o-select" aria-label="Snooze duration" value={snooze} disabled={busy}
           onChange={(event) => setSnooze(Number(event.target.value))}>
           {SNOOZE_DURATIONS.map((span) =>
             <option key={span.ms} value={span.ms}>{span.label}</option>)}
@@ -63,17 +63,17 @@ export function InboxResponseFooter({
       </div>
     </div>
     {summary && <span className="inbox-response-summary">{summary}</span>}
-    <div className="inbox-response-right">
+    <div className="o-acts o-push">
       {mode === "visual" ? <>
-        {notePresent && onNoteOnly && <button className="button secondary" type="button"
+        {notePresent && onNoteOnly && <button className="button secondary o-btn" type="button"
           disabled={busy || disabled} onClick={onNoteOnly}
           title="Save your note on the task; the review remains open">Save note only ↵</button>}
-        {onCloseTask && <button className="button secondary" type="button" disabled={busy || disabled}
+        {onCloseTask && <button className="button secondary o-btn" type="button" disabled={busy || disabled}
           onClick={onCloseTask} title="Move this task to Done without approving, rejecting, picking or ranking any review option">
           Close task · no decision
         </button>}
         {outcomes.map((option, index) => <button key={option.value}
-          className={index === 0 ? "button primary" : "button secondary"} type="button"
+          className={index === 0 ? "button primary o-btn o-btn-primary" : "button secondary o-btn"} type="button"
           disabled={busy || disabled || (index === 0 && submitDisabled)}
           onClick={() => { onOutcome(option.value); onSubmit(option.value); }}
           title={index === 0 && submitDisabled ? "Choose an option in the filmstrip, or rank the required top choices first" : undefined}>
@@ -81,14 +81,14 @@ export function InboxResponseFooter({
           {index === 0 && notePresent ? " + note" : ""}
         </button>)}
       </> : <>
-        {!onReopen && <button className="button primary" type="button"
+        {!onReopen && <button className="button primary o-btn o-btn-primary" type="button"
           disabled={busy || disabled || submitDisabled || !notePresent} onClick={() => onSubmit()}
           title={submitDisabled ? "Choose at least one answer in the questionnaire" : !notePresent ? "Choose an option or write an answer" : "Send your answer and return this task to AI Ready"}>
           Submit ↵
         </button>}
-        {onReopen && <button className="button secondary" type="button"
+        {onReopen && <button className="button secondary o-btn" type="button"
           disabled={busy || disabled} onClick={onReopen}>Needs changes / Reopen</button>}
-        {onComplete && <button className={onReopen ? "button primary" : "button secondary"} type="button"
+        {onComplete && <button className={onReopen ? "button primary o-btn o-btn-primary" : "button secondary o-btn"} type="button"
           disabled={busy || disabled} onClick={onComplete} title={onReopen
             ? "Accept this completed implementation"
             : "Close this task without requesting any changes"}>{completeLabel}</button>}
