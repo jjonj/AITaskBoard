@@ -995,8 +995,25 @@ fn show_quick_create(window: tauri::WebviewWindow) -> Result<(), String> {
     quick_create::show(&window).map_err(|error| error.to_string())
 }
 
+/// Let a normal launch reach an elevated running instance.
+/// OmniHub runs elevated, so its New Task hotkey can start TaskBoard elevated
+/// with the main board hidden. Windows then drops the single-instance plugin's
+/// WM_COPYDATA from normal launches, and TaskBoard appears not to start.
+#[cfg(windows)]
+fn accept_launches_when_elevated() {
+    #[link(name = "user32")]
+    extern "system" { fn ChangeWindowMessageFilter(message: u32, flag: u32) -> i32; }
+    const WM_COPYDATA: u32 = 0x004A;
+    const MSGFLT_ADD: u32 = 1;
+    if unsafe { ChangeWindowMessageFilter(WM_COPYDATA, MSGFLT_ADD) } == 0 {
+        eprintln!("TaskBoard: normal launches cannot reach this elevated instance");
+    }
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
+    #[cfg(windows)]
+    accept_launches_when_elevated();
     tauri::Builder::default()
         .plugin(tauri_plugin_window_state::Builder::default()
             // Quick-create is a transient overlay, never a user-resizable saved window.
