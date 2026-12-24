@@ -49,9 +49,12 @@ pub(crate) fn on_window_event(window: &Window, event: &WindowEvent) {
                 let _ = changes.0.send(());
             }
         }
-        WindowEvent::CloseRequested { .. } => {
+        WindowEvent::CloseRequested { api, .. } => {
             // Capture the final geometry on ordinary close, without a debounce.
             let _ = window.app_handle().save_window_state(state_flags());
+            // Starting WebView2 takes seconds, so closing only hides the board
+            // and the next launch shows it at once. The tray icon can quit.
+            if window.hide().is_ok() { api.prevent_close(); }
         }
         _ => {}
     }

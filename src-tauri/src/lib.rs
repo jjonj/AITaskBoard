@@ -1010,6 +1010,47 @@ fn accept_launches_when_elevated() {
     }
 }
 
+/// Bring the main board to the front, including after it was closed to the tray.
+fn show_board(app: &tauri::AppHandle) {
+    use tauri::Manager;
+    if let Some(window) = app.get_webview_window("main") {
+        let _ = window.unminimize();
+        let _ = window.show();
+        let _ = window.set_focus();
+    }
+}
+
+/// Closing the board keeps the app running, so the tray offers a real Quit.
+fn add_tray(app: &tauri::App) -> tauri::Result<()> {
+    use tauri::{menu::{Menu, MenuItem}, tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent}};
+    let open = MenuItem::with_id(app, "open", "Open TaskBoard", true, None::<&str>)?;
+    let quit = MenuItem::with_id(app, "quit", "Quit", true, None::<&str>)?;
+    TrayIconBuilder::new()
+        .icon(tauri::image::Image::from_bytes(include_bytes!("../icons/32x32.png"))?)
+        .tooltip("TaskBoard")
+        .menu(&Menu::with_items(app, &[&open, &quit])?)
+        .show_menu_on_left_click(false)
+        .on_menu_event(|app, event| if event.id() == "quit" { app.exit(0) } else { show_board(app) })
+        .on_tray_icon_event(|tray, event| {
+            if let TrayIconEvent::Click { button: MouseButton::Left, button_state: MouseButtonState::Up, .. } = event {
+                show_board(tray.app_handle());
+            }
+        })
+        .build(app)?;
+    Ok(())
+}
+
+/// Read the active board while WebView2 is still starting, so the UI's first
+/// load_board is served from task-core's in-memory cache.
+fn preload_active_board() {
+    std::thread::spawn(|| {
+        let Ok(catalog) = projects::list_projects_sync() else { return; };
+        if let Some(project) = catalog.projects.iter().find(|project| project.id == catalog.active_id) {
+            let _ = FsTaskStore::default().load(&PathBuf::from(&project.path));
+        }
+    });
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     #[cfg(windows)]
@@ -1023,18 +1064,13 @@ pub fn run() {
             .build())
         .on_window_event(window_placement::on_window_event)
         .plugin(tauri_plugin_single_instance::init(|app, args, _cwd| {
-            use tauri::Manager;
             if args.len() == 2 && args[1] == "--create-task" {
                 // The Windows single-instance callback runs in the main window
                 // procedure; WebView creation here can deadlock that UI thread.
                 quick_create::request_open(app);
                 return;
             }
-            if let Some(window) = app.get_webview_window("main") {
-                let _ = window.unminimize();
-                let _ = window.show();
-                let _ = window.set_focus();
-            }
+            show_board(app);
             // Forward normal deep links to the existing main board.
             if args.len() == 4 && args[1] == "--open-review" {
                 use tauri::Emitter;
@@ -1050,6 +1086,9 @@ pub fn run() {
                     serde_json::json!({ "path": args[2], "taskId": args[3] }));
             }
         }))
+        // Registered after single-instance: a repeat launch exits before this runs.
+        .plugin(tauri::plugin::Builder::<tauri::Wry>::new("preload")
+            .setup(|_, _| { preload_active_board(); Ok(()) }).build())
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_dialog::init())
         .setup(|app| {
@@ -1073,6 +1112,7 @@ pub fn run() {
                 let icon = tauri::image::Image::from_bytes(include_bytes!("../icons/32x32.png"))?;
                 window.set_icon(icon)?;
             }
+            add_tray(app)?;
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
